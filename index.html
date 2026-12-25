@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f6f7fb"><title>Spanish Tutor P1.5.2</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--fg:#1a293e;--muted:#58677b;--blue:#125eb1;--line:#dce4ef;--green:#16744e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:780px;margin:auto;padding:16px 16px 55px}.versionTag{font-size:14px;font-weight:700;color:#125eb1;background:#e8f1fd;padding:5px 9px;border-radius:8px;white-space:nowrap}.header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}h1{font-size:clamp(22px,4vw,30px);margin:0}button,input,select{font:inherit}button{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:14px;padding:13px 18px;font-weight:650;min-height:58px;cursor:pointer}button:disabled{opacity:.42;cursor:default}.ghost{color:var(--blue);background:white}.neutral{border-color:var(--line);background:#fff;color:var(--fg)}.danger{border-color:#ce999e;background:white;color:#a42d31}.small{font-size:16px;min-height:46px;padding:8px 13px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:15px;box-shadow:0 2px 6px #18305209}.stage{min-height:270px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:12px}.stageIcon{font-size:45px;line-height:1}.statusTitle{font-size:26px;font-weight:750}.muted{color:var(--muted);font-size:16px}.pedAid{width:100%;padding:14px;background:#edf3fb;border-radius:12px;text-align:left;white-space:pre-wrap;font-size:23px;line-height:1.55}.vocabAid{background:#f1f8f2}.pedAid b{display:block;font-size:15px;margin-bottom:8px}.response{font-size:clamp(23px,3.8vw,33px);font-weight:620;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.controls button{width:100%;min-width:0}.actionDock{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:10px 0 3px;border-top:1px solid var(--line)}.primarySlot{position:relative;height:70px}.primarySlot button{position:absolute;inset:0;height:70px;width:100%;font-size:23px}.helpGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.helpGrid button{min-height:62px;padding:8px 10px;font-size:17px}.secondaryControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.secondaryControls button{width:100%;font-size:17px}.scrollContent{height:clamp(265px,40vh,440px);overflow-y:auto;overscroll-behavior:contain}.stage{min-height:0!important;height:auto;justify-content:flex-start}.pedAid{font-size:21px}.spanishSamples{display:flex;flex-direction:column;gap:8px;margin-top:10px}.spanishSamples button{width:100%;text-align:left;background:white;color:var(--blue);font-size:18px;min-height:50px;padding:8px 12px}.appActions{margin-top:8px}.wide{width:100%}.hidden{display:none!important}.notice{font-size:15px;line-height:1.4;padding:12px 14px;border-radius:12px;background:#fff2d6;color:#67470e}.error{background:#ffedef;color:#a42d31}.good{color:var(--green)}#details{font-size:16px;color:var(--muted);margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}#meter{width:100%;height:13px;border-radius:20px;background:#ebeff5;overflow:hidden}#meterFill{height:100%;width:0%;background:#16744e;transition:width .1s}.history{max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:10px}.turn{background:#edf3fb;padding:10px 12px;border-radius:13px;white-space:pre-wrap;font-size:16px}.turn.user{background:#edf7ef}.turn b{display:block;font-size:13px;margin-bottom:3px}.settings{margin-top:12px}summary{cursor:pointer;font-weight:650;font-size:19px}label{display:block;font-weight:600;margin:13px 0 6px;font-size:16px}input[type=password],input[type=range],select{width:100%}input[type=password],select{background:white;color:var(--fg);padding:11px;border:1px solid #bac8d7;border-radius:12px;min-height:52px}input[type=checkbox]{width:22px;height:22px;vertical-align:middle}.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.line>*{flex:0 0 auto}.group{display:flex;flex-wrap:wrap;gap:10px}.group button{flex:1}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #88bafb;outline-offset:3px}.footer{font-size:13px;color:var(--muted);line-height:1.45}body.listening #meterFill{background:#12804d}@media(max-width:500px){main{padding:10px 10px 35px}.card{padding:12px}.scrollContent{height:36vh;min-height:230px}.helpGrid button{font-size:16px}}
+</style></head>
+<body><main>
+<div class="header"><div><h1>Espagnol — Conversation</h1><span class="versionTag">Version P1.5.2</span></div><button id="settingsBtn" class="neutral small" aria-label="Afficher les réglages">⚙ Réglages</button></div>
+<section class="card">
+<div class="scrollContent" id="conversationContent"><div class="stage">
+<div id="stageIcon" class="stageIcon" aria-hidden="true">🇪🇸</div>
+<div id="stateTitle" class="statusTitle">Prêt à converser</div>
+<div id="reply" class="response">Une conversation en espagnol, à votre rythme.</div>
+<div id="spanishAid" class="pedAid hidden"><b>Texte espagnol</b><span id="spanishAidText"></span><div id="spanishSamples" class="spanishSamples"></div></div>
+<div id="frenchAid" class="pedAid hidden"><b>Traduction française</b><span id="frenchAidText"></span></div>
+<div id="vocabAid" class="pedAid vocabAid hidden"><b>Quelques mots pour répondre</b><span id="vocabAidText"></span></div>
+<div id="stateHelp" class="muted">Touchez « Commencer » pour démarrer.</div>
+<div id="meter" class="hidden" aria-label="Volume du microphone"><div id="meterFill"></div></div>
+</div>
+<div id="details" role="status" aria-live="polite"></div>
+<div id="alert" class="notice hidden" role="alert"></div>
+</div>
+<div class="appActions">
+<div class="actionDock" aria-label="Commandes toujours au même endroit">
+<div class="primarySlot">
+<button id="mainBtn">Commencer</button>
+<button id="answerBtn" class="hidden">🎙 Je réponds</button>
+<button id="endTalkBtn" class="hidden">J'ai terminé de parler</button>
+<button id="continueBtn" class="hidden">J'ai terminé d'écouter</button>
+<button id="busyBtn" class="neutral" disabled>Patientez…</button>
+</div>
+<div class="helpGrid" style="margin-top:10px">
+<button id="repeatBtn" class="ghost">↻ Réécouter</button>
+<button id="showSpanishBtn" class="ghost">Voir l’espagnol</button>
+<button id="showFrenchBtn" class="ghost">Voir la traduction</button>
+<button id="vocabBtn" class="ghost">Vocabulaire utile</button>
+</div>
+<div class="secondaryControls">
+<button id="helpBtn" class="ghost">Aide en français</button>
+<button id="pauseBtn" class="neutral">Ⅱ Pause</button>
+</div>
+</div>
+</div>
+</section>
+<details class="card" id="conversationDetails"><summary>Conversation (facultatif)</summary><div class="line" style="margin:12px 0"><label style="margin:0"><input type="checkbox" id="showAI"> Afficher le texte espagnol de l'IA</label></div><div id="history" class="history"></div></details>
+<details id="settings" class="card settings"><summary>Réglages techniques</summary>
+<div class="notice" style="margin-top:12px"><b>Clé API de test.</b> Conservée en clair dans le stockage local de Safari pour survivre aux rechargements. Elle peut être récupérée par quelqu'un ayant accès à l'appareil ou par un script de cette origine. Utilisez une clé dédiée à budget limité ; jamais sur un appareil partagé.</div>
+<label for="apiKey">Clé API OpenAI</label><input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-…"><div class="line" style="margin-top:8px"><span id="keyStatus" class="muted">Aucune clé</span><button id="clearKey" class="danger small">Effacer la clé</button></div>
+<label for="voice">Voix espagnole</label><select id="voice"><option>Chargement…</option></select>
+<label for="voiceFr">Voix française</label><select id="voiceFr"><option>Chargement…</option></select><button id="testVoiceFr" class="ghost small" style="margin-top:8px">Tester la voix française</button>
+<label for="rate">Vitesse de parole : <span id="rateValue">0,85</span>×</label><input type="range" id="rate" min="0.35" max="1.1" step="0.05" value="0.85"><button id="testVoice" class="ghost small" style="margin-top:8px">Tester la voix</button>
+<label for="pacing">Rythme de diction</label><select id="pacing"><option value="normal">Normal</option><option value="slow">Lent — pauses entre groupes de mots</option><option value="verySlow">Très lent — groupes courts, pauses longues</option></select>
+<div class="muted">Les pauses améliorent la compréhension même si Safari limite la réduction de vitesse des voix.</div>
+<label for="silence">Pause pour terminer une réponse : <span id="silenceValue">3,0</span> s</label><input type="range" id="silence" min="2" max="7" step="0.5" value="3">
+<label for="threshold">Sensibilité de détection : <span id="thresholdValue">Normale</span></label><input type="range" id="threshold" min="1" max="3" step="1" value="2">
+<label><input id="manual" type="checkbox"> Utiliser les boutons pour parler (secours)</label><div class="group"><button id="manualBtn" class="neutral small">Mode manuel</button></div>
+<div class="group" style="margin-top:14px"><button id="resetBtn" class="neutral small">Nouvelle séance</button></div>
+<p class="footer">P1.5.2 — prototype privé. La conversation n'est pas conservée après rechargement. Voix synthétisées par Apple, transcription par OpenAI. Il est recommandé de garder Safari au premier plan et l'écran allumé.</p>
+</details>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='spanishTutor_apiKey_P12'; // Reuse P1.2.1 key and preferences.
+let phase='idle',busy=false,history=[],lastAnswer='',lastSpeech='',lastSegments=[],currentReply=0,stopped=false;
+let shownSpanish=false,shownFrench=false,frenchTranslation='',translationPending=false,replySerial=0,voiceDelay=null;
+let shownVocab=false,vocabText='',vocabPending=false;
+let stream=null,ctx=null,analyser=null,source=null,recorder=null,chunks=[],speechStartAt=0,lastSoundAt=0,listenStartedAt=0,recordStartedAt=0;
+let monitor=null,voiceWatchdog=null,utterance=null,epoch=0,recordToken=0;
+const AUTO_MAX_LISTEN_MS=45000,MIN_VOICE_MS=350,MIN_RECORD_MS=450,MAX_RECORD_MS=90000;
+const tutorInstructions=`Tu es un compagnon pédagogique oral de langue espagnole pour un apprenant francophone adulte. Observe progressivement ce qu'il comprend à travers un dialogue naturel, jamais de test formel. Débute avec une salutation facile. Pose UNE seule question simple à la fois, progressivement plus élaborée si l'apprenant réussit. Réponds en 1 à 3 phrases courtes, faciles à écouter à voix haute. Suis les thèmes proposés par l'apprenant et propose des sujets si besoin. Corrige subtilement par reformulation, sans multiplier les corrections. En cas de transcription incohérente, demande poliment de répéter sans présumer une faute de prononciation. Attends patiemment les hésitations. Adresse-toi avec respect à un adulte. Parle principalement en espagnol. Quand l'apprenant demande une traduction ou une explication en français, explique EN FRANÇAIS, puis reviens si utile à une courte question en espagnol. Découpe la réponse en parties de langue homogène : une partie française a lang "fr", une partie espagnole a lang "es". Ne mélange JAMAIS les deux langues dans une même partie, même lors d'une traduction. Le JSON doit comporter "parts" contenant des objets {"lang":"fr" ou "es", "text":"texte à prononcer"}, dans l'ordre oral souhaité. Pas de markdown, pas d'émojis, pas d'instructions sur la voix.`;
+const getStored=(k,d='')=>{try{return localStorage.getItem(k)||d}catch{return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch{notify('Le stockage local est indisponible.','error')}};
+function notify(msg,type=''){const e=$('alert');e.textContent=msg;e.className='notice'+(type==='error'?' error':'');if(!msg)e.classList.add('hidden');}
+function info(text){$('details').textContent=text||'';}
+function show(id,on=true){$(id).classList.toggle('hidden',!on)}
+function setPhase(next,title,desc,icon){phase=next;$('stateTitle').textContent=title;$('stateHelp').textContent=desc;$('stageIcon').textContent=icon;updateControls();}
+function updateControls(){
+ const active=phase!=='idle'&&phase!=='paused';
+ const listening=phase==='listening',waiting=phase==='voice',ready=phase==='ready';
+ // Only the label/action occupying the primary slot changes; its location never changes.
+ show('mainBtn',phase==='idle'||phase==='paused');
+ show('answerBtn',ready);show('endTalkBtn',listening);show('continueBtn',waiting);
+ show('busyBtn',phase==='thinking');
+ $('mainBtn').textContent=phase==='paused'?'Reprendre':'Commencer';
+ $('repeatBtn').disabled=!lastAnswer||!active||phase==='thinking';
+ $('helpBtn').disabled=!(ready||waiting)||busy;
+ $('showSpanishBtn').disabled=!lastAnswer||!active;
+ $('showFrenchBtn').disabled=!lastAnswer||!active;
+ $('vocabBtn').disabled=!lastAnswer||!(ready||waiting);
+ $('pauseBtn').disabled=!active||busy&&phase==='thinking';
+ $('manualBtn').textContent=$('manual').checked?'Fin de réponse automatique':'Fin de réponse manuelle';
+ show('meter',listening);
+ $('endTalkBtn').textContent='J’ai terminé de parler';
+}
+function readyToAnswer(ticket){
+ if(ticket!==epoch||phase==='idle'||phase==='paused'||phase==='thinking')return;
+ cancelVoice();
+ setPhase('ready','À votre rythme','Prenez le temps de réfléchir. Touchez « Je réponds » quand vous êtes prêt.','💭');
+ info('Vous pouvez réécouter, afficher la phrase ou demander du vocabulaire.');
+}
+
+function setReply(text){$('reply').textContent=text||'';}
+function renderAids(){
+ const es=(lastSegments||[]).filter(p=>p.lang==='es').map(p=>p.text).join('\n');
+ $('spanishAidText').textContent=es||'Aucune phrase espagnole dans cette réponse.';
+ const samples=$('spanishSamples');samples.replaceChildren();
+ const esParts=(lastSegments||[]).filter(p=>p.lang==='es');
+ for(const part of esParts.slice(0,8)){
+  const b=document.createElement('button');b.type='button';b.className='ghost';
+  b.textContent='▶ '+part.text;b.title='Réécouter en espagnol : '+part.text;
+  b.disabled=phase!=='ready';
+  b.addEventListener('click',()=>playSpanishExcerpt(part.text));samples.append(b);
+ }
+ $('frenchAidText').textContent=translationPending?'Traduction en cours…':frenchTranslation||'Traduction non disponible.';
+ $('vocabAidText').textContent=vocabPending?'Préparation du vocabulaire…':vocabText||'Aucune suggestion disponible.';
+ show('spanishAid',shownSpanish&&!!lastAnswer);
+ show('frenchAid',shownFrench&&!!lastAnswer);
+ show('vocabAid',shownVocab&&!!lastAnswer);
+ $('showSpanishBtn').textContent=shownSpanish?'Masquer l’espagnol':'Voir l’espagnol';
+ $('showFrenchBtn').textContent=shownFrench?'Masquer la traduction':'Voir la traduction';
+ $('vocabBtn').textContent=shownVocab?'Masquer le vocabulaire':'Vocabulaire utile';
+}
+function resetAids(){replySerial++;shownSpanish=false;shownFrench=false;shownVocab=false;frenchTranslation='';translationPending=false;vocabText='';vocabPending=false;renderAids();}
+async function requestTranslation(){
+ const serial=replySerial,source=lastSegments.filter(p=>p.lang==='es').map(p=>p.text).join('\n');
+ if(!source){frenchTranslation='Aucune phrase espagnole à traduire.';renderAids();return;}
+ translationPending=true;renderAids();
+ try{
+  const data=await callApi('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:'Bearer '+apiKey(),'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4.1-mini',instructions:'Traduis fidèlement en français le texte espagnol fourni. Réponds uniquement par la traduction française, sans introduction ni commentaire.',input:source,store:false,max_output_tokens:300})});
+  if(serial!==replySerial)return;
+  frenchTranslation=outputText(data)||'Traduction vide.';
+ }catch(e){if(serial!==replySerial)return;frenchTranslation='Erreur de traduction : '+e.message;}
+ finally{if(serial===replySerial){translationPending=false;renderAids();}}
+}
+async function requestVocabulary(){
+ const serial=replySerial;
+ const source=lastSegments.filter(p=>p.lang==='es').map(p=>p.text).join(' ');
+ if(!source){vocabText='Aucune question espagnole disponible.';renderAids();return;}
+ vocabPending=true;renderAids();
+ try{
+  const data=await callApi('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:'Bearer '+apiKey(),'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4.1-mini',instructions:'Tu aides un apprenant francophone à répondre ORALEMENT à une question espagnole. Propose 4 ou 5 mots ou courtes expressions espagnoles utiles pour formuler plusieurs réponses possibles. Écris sur chaque ligne : ESPAGNOL — français. Puis termine par une petite amorce de réponse en espagnol, sans répondre entièrement à la place de l’apprenant. Pas de markdown, pas de numérotation.',input:source,store:false,max_output_tokens:220})});
+  if(serial!==replySerial)return;
+  vocabText=outputText(data)||'Aucun vocabulaire trouvé.';
+ }catch(e){if(serial!==replySerial)return;vocabText='Erreur : '+e.message;}
+ finally{if(serial===replySerial){vocabPending=false;renderAids();}}
+}
+$('vocabBtn').addEventListener('click',()=>{shownVocab=!shownVocab;renderAids();if(shownVocab&&!vocabText&&!vocabPending)void requestVocabulary();});
+$('showSpanishBtn').addEventListener('click',()=>{shownSpanish=!shownSpanish;renderAids();});
+$('showFrenchBtn').addEventListener('click',()=>{shownFrench=!shownFrench;renderAids();if(shownFrench&&!frenchTranslation&&!translationPending)void requestTranslation();});
+
+function showHistory(){const el=$('history');el.replaceChildren();if(!history.length){el.textContent='Aucun échange pour le moment.';return;}for(const m of history){const div=document.createElement('div');div.className='turn '+(m.role==='user'?'user':'');const head=document.createElement('b');head.textContent=m.role==='user'?'Vous':'IA';div.append(head);const body=document.createElement('div');body.textContent=m.role==='assistant'&&!$('showAI').checked?'(texte masqué)':m.content;div.append(body);el.append(div);}el.scrollTop=el.scrollHeight;}
+$('showAI').addEventListener('change',()=>{showHistory();if(lastAnswer&&phase!=='listening')setReply($('showAI').checked?lastAnswer:'Écoutez la question, puis répondez en espagnol.');});
+function loadVoices(){
+ if(!('speechSynthesis' in window))return;
+ const all=speechSynthesis.getVoices();
+ function populate(id,prefix,key,rank){
+  const voices=all.filter(v=>v.lang.toLowerCase().startsWith(prefix)).sort((a,b)=>rank(a)-rank(b));
+  const sel=$(id),before=sel.value,saved=getStored(key);sel.replaceChildren();
+  if(!voices.length){sel.append(new Option('Aucune voix '+(prefix==='fr'?'française':'espagnole'),''));return}
+  voices.forEach(v=>sel.append(new Option(`${v.name} (${v.lang})`,v.voiceURI)));
+  sel.value=[before,saved,voices[0].voiceURI].find(x=>voices.some(v=>v.voiceURI===x));
+ }
+ populate('voice','es','spanishTutor_voice',v=>/m[oó]nica/i.test(v.name)?0:/paulina/i.test(v.name)?1:2);
+ populate('voiceFr','fr','spanishTutor_voiceFr',v=>/thomas/i.test(v.name)&&v.lang.toLowerCase()==='fr-fr'?0:v.lang.toLowerCase()==='fr-fr'?1:2);
+ // Select Thomas by default even if an earlier version saved another French voice.
+ const thomas=all.find(v=>/thomas/i.test(v.name)&&v.lang.toLowerCase()==='fr-fr');
+ if(thomas&&getStored('spanishTutor_voiceFr_thomasDefault')!=='yes'){ $('voiceFr').value=thomas.voiceURI;store('spanishTutor_voiceFr',thomas.voiceURI);store('spanishTutor_voiceFr_thomasDefault','yes'); }
+}
+function initPreferences(){$('apiKey').value=getStored(KEY);$('rate').value=getStored('spanishTutor_rate','0.85');$('pacing').value=getStored('spanishTutor_pacing','normal');$('rateValue').textContent=Number($('rate').value).toFixed(2).replace('.',',');$('silence').value=getStored('spanishTutor_silence','3');$('silenceValue').textContent=Number($('silence').value).toFixed(1).replace('.',',');$('threshold').value=getStored('spanishTutor_threshold','2');$('manual').checked=getStored('spanishTutor_manual')==='true';$('keyStatus').textContent=$('apiKey').value?'Clé enregistrée':'Aucune clé enregistrée';updateSensitivityLabel();}
+function updateSensitivityLabel(){$('thresholdValue').textContent=({1:'Faible',2:'Normale',3:'Élevée'})[$('threshold').value]}
+$('apiKey').addEventListener('input',()=>{store(KEY,$('apiKey').value.trim());$('keyStatus').textContent=$('apiKey').value?'Clé enregistrée':'Aucune clé enregistrée'});
+$('clearKey').addEventListener('click',()=>{$('apiKey').value='';try{localStorage.removeItem(KEY)}catch{}$('keyStatus').textContent='Aucune clé enregistrée';notify('Clé effacée du stockage local.')});
+$('voice').addEventListener('change',()=>store('spanishTutor_voice',$('voice').value));
+$('voiceFr').addEventListener('change',()=>store('spanishTutor_voiceFr',$('voiceFr').value));
+$('pacing').addEventListener('change',()=>store('spanishTutor_pacing',$('pacing').value));
+$('rate').addEventListener('input',()=>{$('rateValue').textContent=Number($('rate').value).toFixed(2).replace('.',',');store('spanishTutor_rate',$('rate').value)});
+$('silence').addEventListener('input',()=>{$('silenceValue').textContent=Number($('silence').value).toFixed(1).replace('.',',');store('spanishTutor_silence',$('silence').value)});
+$('threshold').addEventListener('input',()=>{updateSensitivityLabel();store('spanishTutor_threshold',$('threshold').value)});
+$('manual').addEventListener('change',()=>{store('spanishTutor_manual',String($('manual').checked));updateControls()});
+$('settingsBtn').addEventListener('click',()=>{$('settings').open=!$('settings').open;if($('settings').open)$('settings').scrollIntoView({block:'start',behavior:'smooth'})});
+function apiKey(){const key=$('apiKey').value.trim();if(!key)throw Error('Ajoute une clé API dans les réglages.');return key}
+async function callApi(url,options){const res=await fetch(url,options);const raw=await res.text();let data;try{data=JSON.parse(raw)}catch{data={message:raw.slice(0,500)}}if(!res.ok)throw Error('HTTP '+res.status+' : '+(data.error?.message||data.message||'erreur API'));return data}
+function outputText(data){return(data.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==='output_text').map(x=>x.text).join('\n').trim()||data.output_text||''}
+async function tutor(prompt){
+ const input=history.slice(-16).map(h=>({role:h.role,content:h.content}));input.push({role:'user',content:prompt});
+ const schema={type:'object',properties:{parts:{type:'array',items:{type:'object',properties:{lang:{type:'string',enum:['es','fr']},text:{type:'string'}},required:['lang','text'],additionalProperties:false}}},required:['parts'],additionalProperties:false};
+ const result=await callApi('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:'Bearer '+apiKey(),'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4.1-mini',instructions:tutorInstructions,input,store:false,max_output_tokens:450,text:{format:{type:'json_schema',name:'speech_turn',strict:true,schema}}})});
+ const raw=outputText(result);if(!raw)throw Error('L’IA n’a pas renvoyé de texte.');
+ let parsed;try{parsed=JSON.parse(raw)}catch{throw Error('Réponse pédagogique non structurée : réessayez.')} 
+ const parts=(parsed.parts||[]).filter(p=>(p.lang==='es'||p.lang==='fr')&&typeof p.text==='string'&&p.text.trim()).map(p=>({lang:p.lang,text:p.text.trim()}));
+ if(!parts.length)throw Error('Réponse orale vide.');
+ return {parts,text:parts.map(p=>p.text).join('\n')};
+}
+async function transcribe(blob){const ext=blob.type.includes('mp4')?'m4a':blob.type.includes('webm')?'webm':blob.type.includes('ogg')?'ogg':'wav';const form=new FormData();form.append('model','gpt-transcribe');form.append('file',blob,'voix.'+ext);const data=await callApi('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+apiKey()},body:form});if(!data.text?.trim())throw Error('Aucun texte reconnu.');return data.text.trim()}
+function cancelVoice(){clearTimeout(voiceDelay);voiceDelay=null;clearTimeout(voiceWatchdog);voiceWatchdog=null;utterance=null;try{speechSynthesis.cancel()}catch{}}
+async function stopCapture(){if(monitor){clearInterval(monitor);monitor=null}if(recorder&&recorder.state==='recording'){try{recorder.stop()}catch{}}recorder=null;if(source){try{source.disconnect()}catch{}source=null}analyser=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(ctx){try{await ctx.close()}catch{}ctx=null}}
+function stopNow(){epoch++;recordToken++;cancelVoice();void stopCapture();busy=false;document.body.classList.remove('listening');$('meterFill').style.width='0%'}
+function pacedSegments(parts){
+ const style=$('pacing').value;
+ if(style==='normal')return parts.map(p=>({...p,pauseAfter:0}));
+ const maxWords=style==='verySlow'?3:6;
+ const spanishGap=style==='verySlow'?750:430;
+ const result=[];
+ for(const part of parts){
+  // French explanations are spoken as one uninterrupted utterance.
+  if(part.lang!=='es'){
+   result.push({...part,pauseAfter:0});
+   continue;
+  }
+  const words=part.text.trim().split(/\s+/);
+  for(let i=0;i<words.length;i+=maxWords){
+   const last=i+maxWords>=words.length;
+   result.push({lang:'es',text:words.slice(i,i+maxWords).join(' '),pauseAfter:last?0:spanishGap});
+  }
+ }
+ return result;
+}
+function playSpanishExcerpt(text){
+ // This does not change lastSegments, the question, or the user's place in the dialogue.
+ if(!text||phase!=='ready')return;
+ cancelVoice();
+ const v=speechSynthesis.getVoices().find(v=>v.voiceURI===$('voice').value);
+ const u=new SpeechSynthesisUtterance(text);u.lang=v?.lang||'es-ES';if(v)u.voice=v;
+ u.rate=Number($('rate').value);utterance=u;
+ u.onerror=()=>notify('Lecture non disponible. Réessayez en touchant l’expression.','error');
+ speechSynthesis.speak(u);
+}
+async function speak(parts,thenListen=true){
+ const ticket=epoch;cancelVoice();
+ const originalSegments=typeof parts==='string'?[{lang:'es',text:parts}]:parts;
+ const segments=pacedSegments(originalSegments);
+ lastSegments=originalSegments.map(p=>({...p}));lastSpeech=originalSegments.map(p=>p.text).join('\n');
+ setPhase('voice','Écoutez…','La réponse est prononcée.','🔊');info('');
+ if(!('speechSynthesis' in window)){notify('Synthèse vocale indisponible. Touchez « J’ai terminé d’écouter » pour continuer.','error');return}
+ try{
+  let completed=false, speechStarted=false;
+  const finish=()=>{if(completed||ticket!==epoch||phase!=='voice')return;completed=true;clearTimeout(voiceWatchdog);voiceWatchdog=null;if(thenListen)readyToAnswer(ticket);else setPhase('paused','En pause','Touchez « Reprendre ».','⏸')};
+  const playSegment=i=>{
+   if(ticket!==epoch||phase!=='voice')return;
+   if(i>=segments.length){finish();return}
+   const segment=segments[i];
+   const u=new SpeechSynthesisUtterance(segment.text);utterance=u;u.rate=Number($('rate').value);
+   const v=speechSynthesis.getVoices().find(v=>v.voiceURI===$(segment.lang==='fr'?'voiceFr':'voice').value);
+   u.lang=v?.lang||(segment.lang==='fr'?'fr-FR':'es-ES');if(v)u.voice=v;
+   u.onstart=()=>{speechStarted=true;};
+   u.onend=()=>{const gap=segment.pauseAfter||0;if(gap)voiceDelay=setTimeout(()=>playSegment(i+1),gap);else playSegment(i+1)};
+   u.onerror=()=>{if(ticket===epoch)notify('La voix a été interrompue. Touchez « Réécouter », ou « J’ai terminé d’écouter ».','error')};
+   speechSynthesis.speak(u);
+  };
+  playSegment(0);
+  const totalChars=segments.reduce((n,p)=>n+p.text.length,0);
+  const totalGaps=segments.reduce((n,segment)=>n+(segment.pauseAfter||0),0);
+  const watchdogMs=Math.max(8000,Math.min(180000,5500+totalChars*240/Math.max(.35,Number($('rate').value))+totalGaps));
+  voiceWatchdog=setTimeout(()=>{if(ticket!==epoch||phase!=='voice')return;if(!speechStarted){notify('Safari n’a pas lancé la voix automatiquement. Touchez « Réécouter » pour entendre la question.','error');return;}if(!speechSynthesis.speaking&&!speechSynthesis.pending)finish();else info('Si la voix a terminé, touchez « J’ai terminé d’écouter ».');},watchdogMs);
+ }catch(e){notify('Lecture vocale : '+e.message,'error')}
+}
+async function nextReply(prompt,isStart=false){const ticket=epoch;busy=true;setPhase('thinking','L’IA prépare sa réponse…','Un instant.','💬');info('');notify('');try{const answer=await tutor(prompt);if(ticket!==epoch)return;if(!isStart)history.push({role:'user',content:prompt});history.push({role:'assistant',content:answer.text});lastAnswer=answer.text;lastSegments=answer.parts;resetAids();showHistory();setReply($('showAI').checked?answer.text:'Écoutez la question, puis prenez le temps de réfléchir.');busy=false;await speak(answer.parts)}catch(e){if(ticket!==epoch)return;busy=false;notify(e.message,'error');setPhase('paused','Problème de connexion','Touchez « Reprendre » pour réessayer.','⚠️')}finally{if(ticket===epoch)busy=false}}
+function chooseMime(){return['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].find(x=>MediaRecorder.isTypeSupported(x))||''}
+async function enterListening(ticket){if(ticket!==epoch||phase!=='ready')return;cancelVoice();setPhase('listening','À vous de parler','Parlez maintenant. Vous pouvez faire de petites pauses.','🎙️');info('Activation du microphone…');notify('');try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder||!window.AudioContext&&!window.webkitAudioContext)throw Error('Microphone / Web Audio non pris en charge.');const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(ticket!==epoch||phase!=='listening'){mic.getTracks().forEach(t=>t.stop());return}stream=mic;const Context=window.AudioContext||window.webkitAudioContext;ctx=new Context();if(ctx.state==='suspended')await ctx.resume();if(ticket!==epoch||phase!=='listening')return;source=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();analyser.fftSize=2048;source.connect(analyser);const mime=chooseMime();recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);chunks=[];const token=++recordToken;recorder.ondataavailable=e=>{if(token===recordToken&&e.data.size)chunks.push(e.data)};recorder.onerror=e=>{if(ticket===epoch)notify('Échec enregistrement : '+(e.error?.message||'erreur inconnue'),'error')};recorder.start(250);listenStartedAt=Date.now();recordStartedAt=listenStartedAt;speechStartAt=0;lastSoundAt=0;document.body.classList.add('listening');const buf=new Float32Array(analyser.fftSize);let baseline=.007;
+monitor=setInterval(()=>{if(ticket!==epoch||phase!=='listening'||!analyser)return;analyser.getFloatTimeDomainData(buf);let p=0;for(let i=0;i<buf.length;i++)p+=buf[i]*buf[i];const rms=Math.sqrt(p/buf.length);$('meterFill').style.width=Math.min(100,Math.round(rms*1200))+'%';const sensitivity=Number($('threshold').value);const floor=Math.max(.009,Math.min(.07,baseline*({1:4.2,2:3.1,3:2.2})[sensitivity]));const voiced=rms>floor;const now=Date.now();if(!voiced&&(!speechStartAt||now-lastSoundAt>5000))baseline=.995*baseline+.005*Math.min(.04,rms);if(voiced){if(!speechStartAt)speechStartAt=now;lastSoundAt=now;info('Je vous écoute…')}else if(!speechStartAt){info('Parlez quand vous êtes prêt.')}if(!$('manual').checked&&speechStartAt&&now-speechStartAt>MIN_VOICE_MS&&now-lastSoundAt>Number($('silence').value)*1000){void finishRecording(ticket)}if(now-listenStartedAt>AUTO_MAX_LISTEN_MS&&!speechStartAt){info('Je suis toujours à l’écoute. Vous pouvez parler ou faire une pause.')}if(now-recordStartedAt>MAX_RECORD_MS){void finishRecording(ticket)}},100);
+}catch(e){if(ticket!==epoch)return;await stopCapture();setPhase('paused','Microphone indisponible','Vérifiez les permissions puis reprenez.','⚠️');notify(e.message,'error')}}
+async function finishRecording(ticket){if(ticket!==epoch||phase!=='listening')return;const rec=recorder;if(!rec||rec.state!=='recording')return;setPhase('thinking','J’ai entendu votre réponse','Transcription en cours…','✍️');document.body.classList.remove('listening');if(monitor){clearInterval(monitor);monitor=null}$('meterFill').style.width='0%';let blob;try{blob=await new Promise((resolve,reject)=>{rec.onstop=()=>resolve(new Blob(chunks,{type:rec.mimeType||chunks[0]?.type||'audio/mp4'}));rec.onerror=e=>reject(e.error||Error('Enregistrement échoué'));rec.stop()});await stopCapture();if(ticket!==epoch)return;if(blob.size<900){setPhase('paused','Aucune parole détectée','Touchez « Reprendre » pour réessayer.','🎙️');return}busy=true;const txt=await transcribe(blob);if(ticket!==epoch)return;info('Transcription : « '+txt+' »');busy=false;await nextReply(txt)}catch(e){if(ticket!==epoch)return;busy=false;await stopCapture();notify(e.message,'error');setPhase('paused','Transcription impossible','Touchez « Reprendre » pour essayer à nouveau.','⚠️')}}
+// Safari iPad: prime speech synthesis synchronously inside the user's tap.
+// This short introduction is intentional: it avoids a silent first utterance
+// after the asynchronous OpenAI request (when the user gesture has expired).
+function primeSpeechOnStart(){
+ if(!('speechSynthesis' in window))return;
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance('Hola. Vamos a conversar.');
+  u.rate=Number($('rate').value);
+  const v=speechSynthesis.getVoices().find(v=>v.voiceURI===$('voice').value);
+  if(v){u.voice=v;u.lang=v.lang}else u.lang='es-ES';
+  utterance=u;
+  speechSynthesis.speak(u);
+ }catch(e){info('La première lecture n’a pas démarré : '+e.message)}
+}
+async function startSession(){if(phase!=='idle'&&phase!=='paused')return;try{apiKey()}catch(e){notify(e.message,'error');$('settings').open=true;return}const resume=phase==='paused';stopNow();const ticket=epoch;notify('');$('settings').open=false;if(!resume){primeSpeechOnStart();history=[];lastAnswer='';lastSegments=[];resetAids();showHistory();setReply('Écoutez la question, puis prenez le temps de réfléchir.');await nextReply('Commence maintenant une conversation avec une salutation espagnole et une seule question facile.',true)}else if(lastAnswer){setReply($('showAI').checked?lastAnswer:'Écoutez la question, puis répondez en espagnol.');await speak(lastSegments.length?lastSegments:lastAnswer)}else{await nextReply('Reprends la conversation avec une question simple.',true)}}
+$('mainBtn').addEventListener('click',()=>void startSession());
+$('pauseBtn').addEventListener('click',()=>{stopNow();setPhase('paused','En pause','Touchez « Reprendre » lorsque vous le souhaitez.','⏸');info('');notify('')});
+$('repeatBtn').addEventListener('click',()=>{if(!lastAnswer)return;const ticket=epoch;void stopCapture();cancelVoice();void speak(lastSegments.length?lastSegments:lastAnswer)});
+$('continueBtn').addEventListener('click',()=>readyToAnswer(epoch));
+$('answerBtn').addEventListener('click',()=>void enterListening(epoch));
+$('endTalkBtn').addEventListener('click',()=>void finishRecording(epoch));
+$('manualBtn').addEventListener('click',()=>{$('manual').checked=!$('manual').checked;store('spanishTutor_manual',String($('manual').checked));updateControls();info($('manual').checked?'Mode manuel : touchez « J’ai terminé de parler » après votre réponse.':'Mode automatique : la pause termine votre réponse.')});
+$('helpBtn').addEventListener('click',()=>{if(phase==='thinking')return;stopNow();setReply('Un peu d’aide en français…');void nextReply('Explique brièvement en français la dernière question que tu as posée, puis répète cette question simplement en espagnol.',true)});
+$('resetBtn').addEventListener('click',()=>{stopNow();history=[];lastAnswer='';lastSpeech='';lastSegments=[];resetAids();showHistory();setReply('Une conversation en espagnol, à votre rythme.');setPhase('idle','Prêt à converser','Touchez « Commencer » pour démarrer.','🇪🇸');info('');notify('');$('settings').open=false});
+$('testVoiceFr').addEventListener('click',()=>{cancelVoice();const u=new SpeechSynthesisUtterance('Bonjour, je vais vous aider en français.');u.rate=Number($('rate').value);const v=speechSynthesis.getVoices().find(v=>v.voiceURI===$('voiceFr').value);if(v){u.voice=v;u.lang=v.lang}else u.lang='fr-FR';utterance=u;speechSynthesis.speak(u)});
+$('testVoice').addEventListener('click',()=>{cancelVoice();const u=new SpeechSynthesisUtterance('Buenos días. ¿Cómo estás hoy?');u.rate=Number($('rate').value);const v=speechSynthesis.getVoices().find(v=>v.voiceURI===$('voice').value);if(v){u.voice=v;u.lang=v.lang}else u.lang='es-ES';utterance=u;speechSynthesis.speak(u)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase!=='idle'&&phase!=='paused'){stopNow();setPhase('paused','En pause','Safari a été mis en arrière-plan. Touchez « Reprendre ».','⏸');info('')}});
+initPreferences();loadVoices();if('speechSynthesis' in window){speechSynthesis.addEventListener?.('voiceschanged',loadVoices);setTimeout(loadVoices,750)}showHistory();updateControls();
+</script></body></html>
