@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espagnol — Test audio P1.1</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6fa;--card:#fff;--ink:#17243a;--sub:#526176;--blue:#1463b4;--line:#dce4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:780px;margin:0 auto;padding:20px 16px 70px}h1{font-size:27px;margin:10px 0 4px}h2{font-size:19px;margin:0 0 12px}.hint{color:var(--sub);font-size:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px;box-shadow:0 2px 6px #18305209}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}label{display:block;font-weight:600;margin:12px 0 6px}input,select,textarea{width:100%;font:inherit;border:1px solid #bdc9d8;border-radius:10px;padding:12px;background:white;color:var(--ink)}input[type=range]{padding:0}button{font:inherit;font-weight:600;border:1px solid var(--blue);background:var(--blue);color:white;padding:13px 17px;border-radius:11px;cursor:pointer;min-height:48px}button.secondary{color:var(--blue);background:white}button:disabled{opacity:.42;cursor:not-allowed}.banner{padding:10px 13px;border-radius:10px;background:#e8effb;color:#25416c;font-size:14px}.warn{background:#fff5e3;color:#69490d}.sample{font-size:21px;background:#f3f6fa;border-radius:12px;padding:16px;margin:12px 0}audio{width:100%;margin-top:12px}.status{white-space:pre-wrap;overflow-wrap:anywhere;min-height:24px;margin-top:10px;color:var(--sub)}.error{color:#ae2336}.success{color:#17734b}#transcript{min-height:105px}small{font-size:13px}a{color:var(--blue)}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:12px;background:#e6eeff;padding:5px 9px;border-radius:999px;color:#24519a}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8fc0fe;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<div class="top"><h1>Test vocal espagnol</h1><span class="tag">P1.1 · iPad</span></div>
+<p class="hint">Test de la synthèse Apple et de la transcription OpenAI, sans serveur applicatif.</p>
+<div class="banner warn"><strong>Prototype privé :</strong> une clé API utilisée directement dans Safari peut être exposée. Ne mets jamais la clé dans ce fichier ni dans GitHub. Utilise une clé dédiée, limitée en dépenses. Elle n'est ni enregistrée ni exportée par cette page.</div>
+<section class="card">
+<h2>1. Voix espagnole de l'iPad</h2>
+<label for="voice">Voix</label><select id="voice"><option>Chargement des voix…</option></select>
+<label for="rate">Vitesse <span id="rateValue">0,85</span>×</label><input id="rate" type="range" min="0.6" max="1.1" step="0.05" value="0.85">
+<p class="sample" id="sentence">Buenos días. Me gustaría tomar un café con leche, por favor.</p>
+<div class="row"><button id="speak">▶ Écouter la phrase</button><button id="stopSpeak" class="secondary">Arrêter la voix</button></div>
+<p id="voiceStatus" class="status" role="status"></p>
+</section>
+<section class="card">
+<h2>2. Enregistrer et réécouter</h2>
+<p class="hint">Parle en espagnol après avoir appuyé sur Enregistrer. Appuie sur Arrêter quand tu as fini. Aucun audio n'est envoyé avant le clic sur « Transcrire ».</p>
+<div class="row"><button id="record">● Enregistrer</button><button id="stopRecord" class="secondary" disabled>■ Arrêter</button></div>
+<p id="recordStatus" class="status" role="status">Prêt à enregistrer.</p>
+<audio id="playback" controls playsinline style="display:none"></audio>
+</section>
+<section class="card">
+<h2>3. Transcrire avec OpenAI</h2>
+<label for="key">Clé API OpenAI (saisie temporaire)</label>
+<input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-…">
+<label for="model">Modèle de transcription</label>
+<select id="model"><option value="gpt-transcribe">gpt-transcribe (recommandé)</option></select>
+<div class="row" style="margin-top:16px"><button id="transcribe" disabled>Transcrire l'enregistrement</button><button class="secondary" id="clearKey">Effacer la clé</button></div>
+<p id="apiStatus" class="status" role="status">Enregistre d'abord une phrase.</p>
+<label for="transcript">Transcription obtenue</label>
+<textarea id="transcript" readonly placeholder="Le texte reconnu apparaîtra ici."></textarea>
+</section>
+<section class="card">
+<h2>4. Comparaison facultative</h2>
+<label for="expected">Ce qui a réellement été prononcé</label>
+<textarea id="expected" placeholder="Saisir la phrase prononcée afin de comparer avec le résultat." rows="3"></textarea>
+<p class="hint">La comparaison est manuelle : une transcription erronée ne doit pas être interprétée comme une erreur de prononciation.</p>
+</section>
+<p class="hint">Aucune mémoire pédagogique n'est enregistrée à cette étape. L'enregistrement reste local jusqu'à l'envoi explicite vers OpenAI. Après fermeture ou rechargement de la page, les données de cette séance ne sont pas conservées.</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let recorder=null, chunks=[], stream=null, audioBlob=null, playbackUrl=null;
+const setStatus=(id,message,kind='')=>{const el=$(id);el.textContent=message;el.className='status '+kind;};
+function loadVoices(){
+ const voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('es'));
+ const select=$('voice');const old=select.value;select.replaceChildren();
+ if(!voices.length){let opt=document.createElement('option');opt.textContent='Aucune voix espagnole détectée';select.append(opt);return;}
+ const sorted=[...voices].sort((a,b)=>{const rank=v=>/m[oó]nica/i.test(v.name)?0:/paulina/i.test(v.name)?1:2;return rank(a)-rank(b);});
+ for(const v of sorted){const opt=document.createElement('option');opt.value=v.voiceURI;opt.textContent=`${v.name} (${v.lang})`;select.append(opt);}
+ const monica=sorted.find(v=>/m[oó]nica/i.test(v.name));select.value=old&&sorted.some(v=>v.voiceURI===old)?old:(monica||sorted[0]).voiceURI;
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.addEventListener?.('voiceschanged',loadVoices);setTimeout(loadVoices,750);}else{setStatus('voiceStatus','Synthèse vocale non disponible.','error');}
+$('rate').addEventListener('input',()=>{$('rateValue').textContent=Number($('rate').value).toFixed(2).replace('.',',');});
+$('speak').addEventListener('click',()=>{
+ if(!('speechSynthesis' in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance($('sentence').textContent);u.rate=Number($('rate').value);
+ const v=speechSynthesis.getVoices().find(v=>v.voiceURI===$('voice').value);
+ if(v){u.voice=v;u.lang=v.lang;}else u.lang='es-ES';
+ u.onerror=e=>setStatus('voiceStatus','Erreur de synthèse : '+e.error,'error');
+ u.onstart=()=>setStatus('voiceStatus','Lecture en cours…');u.onend=()=>setStatus('voiceStatus','Lecture terminée.','success');
+ speechSynthesis.speak(u);
+});
+$('stopSpeak').addEventListener('click',()=>speechSynthesis.cancel());
+const getMime=()=>['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].find(type=>MediaRecorder.isTypeSupported(type))||'';
+function stopTracks(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
+$('record').addEventListener('click',async()=>{
+ try{
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Enregistrement non pris en charge par ce navigateur.');
+  speechSynthesis?.cancel();
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];audioBlob=null;
+  if(playbackUrl){URL.revokeObjectURL(playbackUrl);playbackUrl=null;}
+  $('playback').style.display='none';$('transcribe').disabled=true;$('transcript').value='';
+  const mime=getMime();recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  recorder.onerror=e=>setStatus('recordStatus','Erreur MediaRecorder : '+(e.error?.message||'inconnue'),'error');
+  recorder.onstop=()=>{
+   audioBlob=new Blob(chunks,{type:recorder.mimeType||chunks[0]?.type||'audio/mp4'});
+   stopTracks();$('record').disabled=false;$('stopRecord').disabled=true;
+   if(!audioBlob.size){setStatus('recordStatus','Enregistrement vide, réessaie.','error');return;}
+   playbackUrl=URL.createObjectURL(audioBlob);$('playback').src=playbackUrl;$('playback').style.display='block';
+   $('transcribe').disabled=false;
+   setStatus('recordStatus',`Enregistrement prêt (${(audioBlob.size/1024).toFixed(0)} Ko). Écoute-le ou transmets-le à OpenAI.`, 'success');
+   setStatus('apiStatus','Enregistrement prêt pour transcription.');
+  };
+  recorder.start();$('record').disabled=true;$('stopRecord').disabled=false;
+  setStatus('recordStatus','🔴 Enregistrement en cours…');
+ }catch(err){stopTracks();$('record').disabled=false;$('stopRecord').disabled=true;setStatus('recordStatus',err.message,'error');}
+});
+$('stopRecord').addEventListener('click',()=>{if(recorder?.state==='recording')recorder.stop();});
+$('clearKey').addEventListener('click',()=>{$('key').value='';setStatus('apiStatus','Clé effacée.');});
+$('transcribe').addEventListener('click',async()=>{
+ const key=$('key').value.trim();
+ if(!key){setStatus('apiStatus','Saisis une clé API OpenAI.','error');return;}
+ if(!audioBlob){setStatus('apiStatus','Enregistre d’abord une phrase.','error');return;}
+ const mime=audioBlob.type.split(';')[0];const ext=mime.includes('mp4')?'m4a':mime.includes('ogg')?'ogg':mime.includes('webm')?'webm':'wav';
+ const body=new FormData();body.append('model',$('model').value);body.append('file',audioBlob,'espagnol.'+ext);
+ $('transcribe').disabled=true;$('transcript').value='';setStatus('apiStatus','Envoi et transcription en cours…');
+ try{
+  const response=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+key},body});
+  const raw=await response.text();let result;try{result=JSON.parse(raw);}catch{result={message:raw.slice(0,500)};}
+  if(!response.ok)throw Error(`HTTP ${response.status} — ${result.error?.message||result.message||'erreur API'}`);
+  $('transcript').value=result.text||'';
+  setStatus('apiStatus',result.text?'Transcription reçue. Compare-la à ce que tu as prononcé.':'Réponse reçue sans texte.',result.text?'success':'error');
+ }catch(err){
+  let msg=err.message||String(err);
+  if(err instanceof TypeError)msg+=' — Connexion impossible : vérifier Internet, les restrictions CORS ou la politique réseau. Un accès direct depuis le navigateur peut nécessiter un intermédiaire serveur.';
+  setStatus('apiStatus',msg,'error');
+ }finally{$('transcribe').disabled=false;}
+});
+</script></body></html>
